@@ -1,6 +1,6 @@
 # NvChad Config
 
-Personal [NvChad](https://github.com/NvChad/NvChad) configuration for macOS, tuned for **Go**, **C/C++**, and **Rust** development with LSP, formatting, debugging, and AI assistance.
+Personal [NvChad](https://github.com/NvChad/NvChad) configuration for **macOS** and **Linux**, tuned for **Go**, **C/C++**, and **Rust** development with LSP, formatting, debugging, and AI assistance.
 
 Based on the official [NvChad starter](https://github.com/NvChad/starter) template — NvChad itself is loaded as a plugin, and this repo holds only your overrides.
 
@@ -18,33 +18,71 @@ Based on the official [NvChad starter](https://github.com/NvChad/starter) templa
 
 ## Prerequisites
 
-Install these before cloning:
+You need **Neovim 0.10+** (0.11 recommended for the native LSP API), `git`, `curl`, a C compiler, and `make` (Avante builds a native binary).
+
+Mason installs most LSP servers on first launch. Install language toolchains and formatters as needed.
+
+### macOS (Homebrew)
 
 ```bash
-# Neovim 0.10+ (0.11 recommended for native LSP API)
-brew install neovim
-
-# Formatters & build tools (Mason installs LSP servers on first launch)
-brew install go rust stylua
-# clang-format comes with: brew install llvm  (or Xcode CLT)
+brew install neovim git curl go rust stylua cmake bear
+brew install llvm   # clang-format / clangd (or use Xcode CLT)
 ```
 
-Optional for C/C++ LSP (clangd needs compile commands):
+### Linux
+
+#### Ubuntu / Debian
 
 ```bash
-brew install cmake bear   # generate compile_commands.json
+sudo apt update
+sudo apt install -y git curl build-essential cmake bear unzip tar
+
+# Neovim 0.10+ — prefer AppImage or official PPA if apt is too old
+sudo apt install -y neovim
+# or: https://github.com/neovim/neovim/releases (AppImage / .deb)
+
+# Language toolchains & formatters
+sudo apt install -y golang-go clangd clang-format
+# Rust (recommended installer):
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+# stylua (optional; Mason can also install it):
+cargo install stylua
 ```
+
+#### Fedora / RHEL
+
+```bash
+sudo dnf install -y git curl neovim gcc make cmake bear unzip tar
+sudo dnf install -y golang clang-tools-extra   # clangd + clang-format
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+cargo install stylua   # optional
+```
+
+#### Arch Linux
+
+```bash
+sudo pacman -S --needed neovim git curl base-devel cmake bear go rust stylua clang
+```
+
+#### Nerd Font (recommended on Linux)
+
+NvChad icons look best with a [Nerd Font](https://www.nerdfonts.com/) (e.g. JetBrainsMono Nerd Font) set as your terminal font.
 
 ## Installation
+
+Works the same on macOS and Linux.
 
 ### Fresh install (new machine)
 
 ```bash
 # Back up existing config if any
-mv ~/.config/nvim ~/.config/nvim.bak
+mv ~/.config/nvim ~/.config/nvim.bak 2>/dev/null
+mv ~/.local/share/nvim ~/.local/share/nvim.bak 2>/dev/null
 
 # Clone this repo as your Neovim config
-git clone git@github.com:armineyvazi/nvchad-config.git ~/.config/nvim
+git clone https://github.com/armineyvazi/nvchad-config.git ~/.config/nvim
+# SSH alternative:
+# git clone git@github.com:armineyvazi/nvchad-config.git ~/.config/nvim
 
 # Launch Neovim — Lazy.nvim and Mason will bootstrap automatically
 nvim
@@ -52,7 +90,7 @@ nvim
 
 On first launch:
 
-1. **Lazy.nvim** clones all plugins (may take a minute).
+1. **Lazy.nvim** clones all plugins (may take a minute; Avante may compile with `make`).
 2. Open Mason with `<Space>cm` and confirm these are installed (auto-installed via `chadrc.lua`):
    - gopls, clangd, clang-format, rust-analyzer, codelldb, delve
 3. Run `:MasonToolsInstall` if anything is missing.
