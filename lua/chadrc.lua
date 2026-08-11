@@ -6,7 +6,7 @@
 local M = {}
 
 M.base46 = {
-	theme = "onedark",
+	theme = "dark_horizon",
 
 	-- hl_override = {
 	-- 	Comment = { italic = true },
@@ -20,5 +20,16 @@ M.base46 = {
 --          lazyload = false
 --      }
 -- }
+
+M.mason = {
+  pkgs = {
+    "gopls",
+    "clangd",
+    "clang-format",
+    "rust-analyzer",
+    "codelldb",
+    "delve",
+  },
+}
 
 return M
