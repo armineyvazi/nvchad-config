@@ -87,4 +87,14 @@ return {
       require "configs.dap"
     end,
   },
+
+  {
+    "dlyongemallo/bidi-scope.nvim",
+    lazy = false,
+    opts = {
+      fix_iskeyword = true,
+      native_motions = true,
+      replace_zwnj = true,
+    },
+  },
 }

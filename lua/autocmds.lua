@@ -2,6 +2,22 @@ require "nvchad.autocmds"
 
 local autocmd = vim.api.nvim_create_autocmd
 
+-- ── Persian / BiDi — structured files ───────────────────────────────────────
+-- Use FileType (not BufRead) so the filetype is guaranteed to be known.
+-- For JSON/YAML/etc: structure must stay LTR; termbidi=true (set globally in
+-- options.lua) lets WezTerm's Unicode BiDi Algorithm render Persian values RTL
+-- inline, without reversing brackets, colons, or English keys.
+-- Never touch termbidi here — it is a global option, not per-buffer.
+autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("PersianBidi", { clear = true }),
+  pattern = { "json", "yaml", "toml", "xml", "html" },
+  callback = function()
+    vim.opt_local.rightleft = false
+    vim.opt_local.rightleftcmd = ""
+    vim.w.persian_mode = 0 -- reset cycle counter for this window
+  end,
+})
+
 -- Go: package main + func main for main.go; package <dir> for everything else
 autocmd("BufNewFile", {
   pattern = "*.go",
